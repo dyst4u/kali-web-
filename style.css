@@ -1,0 +1,233 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+    height: 100vh;
+    background: #000;
+}
+
+/* TASKBAR ATAS */
+.topbar {
+    background: #2e2e2e;
+    color: #fff;
+    padding: 8px 15px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    border-bottom: 1px solid #555;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+}
+
+.topbar-left {
+    display: flex;
+    gap: 20px;
+}
+
+.menu-item {
+    cursor: pointer;
+    padding: 2px 8px;
+}
+
+.menu-item:hover {
+    background: #555;
+    border-radius: 4px;
+}
+
+.topbar-right {
+    display: flex;
+    gap: 15px;
+}
+
+/* DESKTOP */
+.desktop {
+    margin-top: 40px;
+    height: calc(100vh - 80px);
+    background: #000;
+    position: relative;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="%23333" stroke-width="1"/><path d="M50 10 L50 90 M10 50 L90 50" stroke="%23333" stroke-width="1"/></svg>');
+    background-size: 50px;
+}
+
+.desktop-icons {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 100px;
+}
+
+.desktop-icon {
+    text-align: center;
+    cursor: pointer;
+    color: #fff;
+    padding: 8px;
+    border-radius: 5px;
+}
+
+.desktop-icon:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.icon {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+.icon-label {
+    font-size: 11px;
+}
+
+/* WINDOW */
+.window {
+    position: fixed;
+    top: 80px;
+    left: 100px;
+    width: 600px;
+    background: #1e1e1e;
+    border: 1px solid #0f0;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    z-index: 200;
+    resize: both;
+    overflow: auto;
+    min-width: 300px;
+    min-height: 200px;
+}
+
+.window-header {
+    background: #2e2e2e;
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    cursor: move;
+    border-radius: 8px 8px 0 0;
+    color: #0f0;
+}
+
+.window-title {
+    font-size: 12px;
+}
+
+.window-controls {
+    display: flex;
+    gap: 12px;
+}
+
+.window-controls span {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.window-controls span:hover {
+    color: #f00;
+}
+
+.window-content {
+    padding: 15px;
+    color: #0f0;
+    height: 300px;
+    overflow-y: auto;
+}
+
+/* TERMINAL */
+.terminal-output {
+    background: #000;
+    padding: 10px;
+    font-family: 'Courier New', monospace;
+    height: 220px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+}
+
+.terminal-input-line {
+    display: flex;
+    gap: 5px;
+    background: #000;
+    padding: 8px;
+    border-top: 1px solid #0f0;
+}
+
+.prompt {
+    color: #0f0;
+}
+
+#terminal-input {
+    background: #000;
+    border: none;
+    color: #0f0;
+    font-family: 'Courier New', monospace;
+    flex: 1;
+    outline: none;
+}
+
+/* FILE LIST */
+.file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.file-item {
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.file-item:hover {
+    background: #2e2e2e;
+}
+
+/* TOOLS */
+.tools-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tool-item {
+    padding: 10px;
+    background: #2e2e2e;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.tool-item:hover {
+    background: #0f0;
+    color: #000;
+}
+
+/* DOCK */
+.dock {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(46,46,46,0.9);
+    padding: 8px 20px;
+    border-radius: 20px;
+    display: flex;
+    gap: 20px;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.dock-icon {
+    font-size: 24px;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 8px;
+}
+
+.dock-icon:hover {
+    background: #555;
+    transform: scale(1.1);
+}
