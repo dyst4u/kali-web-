@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kali Linux Web - Full Desktop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- TASKBAR ATAS -->
+    <div class="topbar">
+        <div class="topbar-left">
+            <div class="menu-item">🌐 Applications</div>
+            <div class="menu-item">📁 Places</div>
+            <div class="menu-item">⚙️ System</div>
+        </div>
+        <div class="topbar-right">
+            <div class="clock" id="clock"></div>
+            <div class="network">🔌 eth0</div>
+        </div>
+    </div>
+
+    <!-- DESKTOP -->
+    <div class="desktop" id="desktop">
+        <div class="desktop-icons">
+            <div class="desktop-icon" onclick="openWindow('home')">
+                <div class="icon">🏠</div>
+                <div class="icon-label">Home</div>
+            </div>
+            <div class="desktop-icon" onclick="openWindow('trash')">
+                <div class="icon">🗑️</div>
+                <div class="icon-label">Trash</div>
+            </div>
+            <div class="desktop-icon" onclick="openWindow('terminal')">
+                <div class="icon">💻</div>
+                <div class="icon-label">Terminal</div>
+            </div>
+            <div class="desktop-icon" onclick="openWindow('tools')">
+                <div class="icon">🔧</div>
+                <div class="icon-label">Tools</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WINDOW TERMINAL -->
+    <div class="window" id="terminal-window" style="display: none;">
+        <div class="window-header">
+            <div class="window-title">┌──(root@kali)-[~]</div>
+            <div class="window-controls">
+                <span class="minimize" onclick="minimizeWindow('terminal')">─</span>
+                <span class="close" onclick="closeWindow('terminal')">✕</span>
+            </div>
+        </div>
+        <div class="window-content">
+            <div class="terminal-output" id="terminal-output">
+                <div>┌──(root@kali)-[~]</div>
+                <div>└─# Kali Web Terminal v1.0</div>
+                <div>Type 'help' for commands</div>
+            </div>
+            <div class="terminal-input-line">
+                <span class="prompt">└─# </span>
+                <input type="text" id="terminal-input" autofocus>
+            </div>
+        </div>
+    </div>
+
+    <!-- WINDOW HOME -->
+    <div class="window" id="home-window" style="display: none;">
+        <div class="window-header">
+            <div class="window-title">File Manager - Home</div>
+            <div class="window-controls">
+                <span class="minimize" onclick="minimizeWindow('home')">─</span>
+                <span class="close" onclick="closeWindow('home')">✕</span>
+            </div>
+        </div>
+        <div class="window-content">
+            <div class="file-list">
+                <div class="file-item">📁 Desktop</div>
+                <div class="file-item">📁 Documents</div>
+                <div class="file-item">📁 Downloads</div>
+                <div class="file-item">📁 Pictures</div>
+                <div class="file-item">📁 Videos</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WINDOW TOOLS -->
+    <div class="window" id="tools-window" style="display: none;">
+        <div class="window-header">
+            <div class="window-title">Kali Tools - Information Gathering</div>
+            <div class="window-controls">
+                <span class="minimize" onclick="minimizeWindow('tools')">─</span>
+                <span class="close" onclick="closeWindow('tools')">✕</span>
+            </div>
+        </div>
+        <div class="window-content">
+            <div class="tools-list">
+                <div class="tool-item" onclick="runTool('nmap')">🔍 Nmap - Network Scanner</div>
+                <div class="tool-item" onclick="runTool('whois')">🌐 Whois - Domain Lookup</div>
+                <div class="tool-item" onclick="runTool('ping')">📡 Ping - Network Test</div>
+                <div class="tool-item" onclick="runTool('dns')">🔧 DNS Lookup</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DOCK BAWAH -->
+    <div class="dock">
+        <div class="dock-icon" onclick="openWindow('terminal')">💻</div>
+        <div class="dock-icon" onclick="openWindow('home')">🏠</div>
+        <div class="dock-icon" onclick="openWindow('tools')">🔧</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+          </html>
